@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette site Bara Musso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, fier, populaire — la cuisine du marché malien, la femme qui travaille.
+   IDEA: l'étal d'épices au marché : piles colorées dans une grande calebasse, sachets alignés.
+   PICTURE: scène SVG d'une calebasse débordant de piment, curcuma et soumbala sous le soleil.
+   COLOUR and TYPE: rouge piment dominant, jaune curcuma en soutien, vert feuille en accent ; Baloo 2 + Nunito.
+   LAYOUT: bandes pleine largeur alternées rouge / clair / jaune, navigation collante, cartes filtrables. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf2,#1d1210);--ink:light-dark(#2a1410,#fbeee6);--soft:light-dark(#6b4a40,#d8bfb3);
+--card:light-dark(#ffffff,#2b1b17);--line:light-dark(#efdccb,#4a2f28);
+--red:#b8261c;--red2:light-dark(#8f1b13,#e2483c);--sun:#f4b400;--leaf:#2f7d3a;--onred:#fff6ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.b-sun{background:var(--sun);color:#2a1410}.b-red{background:var(--red);color:var(--onred)}.b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--red);color:var(--onred);box-shadow:0 2px 12px #0003}
+.nav{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Baloo 2",sans-serif;text-decoration:none;flex:none}
+.logo svg{width:38px;height:38px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;font-size:15px}
+.links a.on,.links a:hover{background:#0002}
+.cartbtn{flex:none;position:relative;background:var(--sun);color:#2a1410;border:0;border-radius:999px;min-width:46px;height:46px;font-weight:800;cursor:pointer;padding:0 14px}
+.cartbtn b{position:absolute;top:-4px;right:-4px;background:var(--leaf);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
+@media(max-width:860px){.nav{flex-wrap:wrap}.links{order:3;width:100%;margin:0}.cartbtn{margin-left:auto}}
+/* hero */
+.hero{background:var(--red);color:var(--onred);padding-top:clamp(24px,4vw,56px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero .tag{display:inline-block;background:#0003;border-radius:999px;padding:4px 14px;font-weight:700;margin-bottom:14px}
+.hero p{font-size:18px;color:#ffe9d9}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.wave{display:block;width:100%;height:48px;margin-top:-1px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stat strong{display:block;font:800 clamp(36px,5vw,52px)/1 "Baloo 2",sans-serif;color:var(--red2)}
+.stat span{color:var(--soft);font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.badges span{background:var(--leaf);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.founder{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;align-items:flex-start}
+.founder svg{width:72px;height:72px;flex:none}.founder p{margin:0;font-size:15px;color:var(--soft)}
+.eng{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.eng b{display:block;font:800 30px/1 "Baloo 2",sans-serif;color:var(--leaf);margin-bottom:6px}
+.eng p{margin:0;font-size:15px;color:var(--soft)}
+.prod .meta2{font-size:14px;font-weight:700;color:var(--red2)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0;border-left:4px dotted var(--sun);margin-left:10px}
+.tl li{position:relative;padding:0 0 26px 28px}
+.tl li::before{content:"";position:absolute;left:-14px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px var(--bg)}
+.tl time{font:800 22px "Baloo 2",sans-serif;color:var(--red2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.quote{background:var(--sun);color:#2a1410;border-radius:24px;padding:28px;font:700 22px/1.35 "Baloo 2",sans-serif;align-self:start}
+.quote small{display:block;font:600 15px Nunito,sans-serif;margin-top:12px}
+/* metiers */
+.sun{background:var(--sun);color:#2a1410}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.metier{background:#fff8e6;border-radius:20px;padding:22px;color:#2a1410;transition:transform .2s}
+.metier:hover{transform:rotate(-1deg) scale(1.02)}
+.metier svg{width:52px;height:52px;margin-bottom:8px}
+/* produits */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red);color:var(--onred)}
+input,select,textarea{font:16px Nunito,sans-serif;min-height:46px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.search{flex:1 1 220px;max-width:320px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{height:130px;display:grid;place-items:center}
+.prod .pic svg{width:86px;height:110px;filter:drop-shadow(0 6px 6px #0003)}
+.prod .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .cat{font-size:13px;font-weight:800;color:var(--leaf)}
+.prod p{font-size:15px;color:var(--soft);margin:0;flex:1}
+.prod button{margin-top:8px}
+.empty{padding:30px;text-align:center;color:var(--soft);grid-column:1/-1}
+.note{font-size:13px;color:var(--soft)}
+/* jeu */
+.game{background:var(--leaf);color:#fff}
+.gbox{background:#0002;border-radius:24px;padding:clamp(18px,3vw,32px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.opt{min-height:56px;border-radius:16px;border:0;background:#fff;color:#1d3a20;font:800 17px Nunito,sans-serif;cursor:pointer}
+.opt.ok{background:var(--sun)}.opt.ko{background:#f3b1aa;opacity:.8}
+.bar{height:10px;background:#0003;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+/* recettes */
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.rec details summary{cursor:pointer;font-weight:800;color:var(--red2);min-height:44px;display:flex;align-items:center}
+.rec ol{padding-left:20px;margin:6px 0 0}
+.time{white-space:nowrap;font-weight:700;color:var(--leaf);font-size:14px}
+/* actus */
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.post .meta{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--soft)}
+.post .av{width:40px;height:40px;border-radius:50%;background:var(--red);flex:none;display:grid;place-items:center;color:#fff;font-weight:800}
+.likes{display:flex;gap:8px;margin-top:10px}
+.likes button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;cursor:pointer;font:700 14px Nunito,sans-serif}
+.likes button.on{background:var(--red);color:#fff;border-color:var(--red)}
+/* carte */
+.map{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr)}}
+.pays{display:flex;flex-wrap:wrap;gap:8px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.nowrap{white-space:nowrap}
+/* contact */
+.red{background:var(--red);color:var(--onred)}
+form{display:grid;gap:12px}
+form label{font-weight:700;display:grid;gap:6px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
+.ok-msg{background:var(--sun);color:#2a1410;border-radius:16px;padding:14px;font-weight:700}
+footer{background:#2a1410;color:#f3e2d6;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer a{color:#ffd36b}
+/* panier */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:var(--card);color:var(--ink);z-index:40;transform:translateX(100%);transition:transform .3s;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:-8px 0 30px #0004}
+.drawer.open{transform:none}
+.drawer ul{list-style:none;padding:0;margin:0;flex:1;overflow:auto}
+.drawer li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.drawer li span{flex:1}
+.qty{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:transparent;color:inherit;font-weight:800;cursor:pointer}
+.veil{position:fixed;inset:0;background:#0006;z-index:30;display:none}.veil.open{display:block}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--leaf);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;z-index:50;transition:transform .3s}
+.toast.show{transform:translateX(-50%)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.float{animation:bob 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Navigation principale">
+  <a class="logo" href="#accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f4b400"/><path d="M6 24h28a14 10 0 0 1-28 0z" fill="#8f1b13"/><circle cx="14" cy="20" r="4" fill="#b8261c"/><circle cx="21" cy="18" r="4.5" fill="#2f7d3a"/><circle cx="27" cy="20.5" r="3.5" fill="#6b3a1e"/></svg>Bara Musso</a>
+  <div class="links" id="links">
+    <a href="#accueil">Accueil</a><a href="#histoire">Notre histoire</a><a href="#metiers">Le groupe</a><a href="#produits">Produits</a><a href="#jeu">Jeu</a><a href="#recettes">Recettes</a><a href="#actus">Actualités</a><a href="#trouver">Nous trouver</a><a href="#contact">Contact</a>
+  </div>
+  <button class="cartbtn" id="openCart" aria-label="Ma liste de commande">Ma liste <b id="count">0</b></button>
+</nav></header>
+
+<section id="accueil" class="hero band" style="padding-bottom:0">
+  <div class="wrap">
+    <div>
+      <span class="tag">Made in Mali · depuis 2008</span>
+      <h1>Le goût du terroir africain, dans chaque marmite.</h1>
+      <p>« Bara Musso », la femme travailleuse. Depuis Bamako, la Société Aminata Konaté transforme les produits de l'agriculture, de l'élevage et de la pêche en bouillons, épices, sauces et produits du quotidien.</p>
+      <p style="font-weight:800;color:#fff">« I ta ye i ka kow ye »</p>
+      <div class="acts"><a class="btn b-sun" href="#produits">Découvrir nos produits</a><a class="btn b-ghost" href="#jeu">Jouer au quiz des saveurs</a></div>
+    </div>
+    <div class="fig" aria-label="Illustration : calebasse remplie d'épices au marché">
+      <svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="sunG"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f4b400"/></radialGradient>
+          <linearGradient id="cal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a3a"/><stop offset="1" stop-color="#8a4a17"/></linearGradient>
+          <g id="seed"><circle r="5"/></g>
+        </defs>
+        <circle cx="400" cy="120" r="90" fill="url(#sunG)" opacity=".95"/>
+        <g fill="#ffffff22"><circle cx="400" cy="120" r="120"/><circle cx="400" cy="120" r="150"/></g>
+        <path d="M0 330 Q140 290 280 320 T560 300 V420 H0z" fill="#8f1b13"/>
+        <ellipse cx="270" cy="372" rx="220" ry="22" fill="#00000033"/>
+        <g class="float">
+          <path d="M90 150 Q160 70 210 150Z" fill="#e2483c"/><path d="M100 150 Q160 92 196 150Z" fill="#ff6b52" opacity=".6"/>
+          <path d="M190 150 Q270 40 350 150Z" fill="#f4b400"/><path d="M215 150 Q270 72 320 150Z" fill="#ffd54a" opacity=".7"/>
+          <path d="M320 150 Q390 80 450 150Z" fill="#6b3a1e"/><path d="M335 150 Q390 100 430 150Z" fill="#8c5530" opacity=".7"/>
+          <g fill="#2f7d3a"><path d="M250 70 q20 -30 40 -8 q-22 6 -40 8z"/><path d="M262 66 q-6 -26 18 -32 q-4 20 -18 32z"/></g>
+        </g>
+        <path d="M60 150 H480 Q470 330 270 345 Q70 330 60 150Z" fill="url(#cal)"/>
+        <path d="M60 150 H480 Q478 172 470 190 Q270 214 70 190 Q62 172 60 150Z" fill="#00000022"/>
+        <path d="M80 175 Q270 200 460 175" stroke="#f4b400" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>
+        <path d="M100 240 Q270 270 440 240" stroke="#ffe9d9" stroke-width="4" fill="none" stroke-dasharray="24 12" opacity=".6"/>
+        <path d="M70 160 Q120 300 270 330" stroke="#ffffff44" stroke-width="8" fill="none"/>
+        <g transform="translate(470 230) rotate(12)"><rect width="60" height="84" rx="8" fill="#fff6ec"/><rect y="0" width="60" height="26" rx="8" fill="#b8261c"/><circle cx="30" cy="52" r="14" fill="#f4b400"/><rect x="10" y="72" width="40" height="5" rx="2" fill="#2f7d3a"/></g>
+        <g transform="translate(20 250) rotate(-14)"><rect width="54" height="76" rx="8" fill="#fff6ec"/><rect width="54" height="22" rx="8" fill="#2f7d3a"/><circle cx="27" cy="46" r="12" fill="#b8261c"/></g>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v20c-240 30-480 30-720 8S240 0 0 28z" fill="#b8261c"/></svg>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Bara Musso en chiffres</h2>
+  <div class="stats" id="stats"></div>
+  <div class="badges"><span>Marque d'épices la plus scannée au Sénégal</span><span>Marque d'épices la plus scannée au Burkina Faso</span><span>Analyses physico-chimiques et microbiologiques en laboratoire</span></div>
+  <p class="note" style="margin-top:12px">Sources : OAPI (mai 2026), Sagaci Research, presse malienne, page Facebook officielle.</p>
+</div></section>
+
+<section id="histoire" class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Notre histoire</h2>
+    <p class="lead">Du marché de Lafiabougou à une dizaine de pays : l'histoire d'un vendeur de condiments devenu industriel, et d'une marque qui porte le nom choisi par sa mère.</p>
+    <ol class="tl" id="timeline"></ol>
+  </div>
+  <div style="display:grid;gap:16px;align-content:start">
+    <div class="founder">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#f4b400"/><circle cx="40" cy="32" r="14" fill="#6b3a1e"/><path d="M14 72c4-16 16-22 26-22s22 6 26 22" fill="#b8261c"/></svg>
+      <div><h3>Boureima Doumbia</h3><p>Fondateur et PDG. Né à Bamako, il a passé sa jeunesse entre le Sénégal et la Côte d'Ivoire, puis une dizaine d'années comme vendeur au marché de Lafiabougou avant de lancer sa marque. Sa sœur aînée lui prête 120 000 F CFA pour démarrer.</p></div>
+    </div>
+    <div class="quote">« Ma mère m'a suggéré le nom Bara Musso avec ses bénédictions. »<small>Boureima Doumbia. La société porte le nom de sa mère, Aminata Konaté.</small></div>
+    <div class="quote" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">« Mon ambition est de faire de Bara Musso une marque internationale vendue dans le monde entier. »<small>Extrait de son livre <i>The Destiny of a Man : The Birth of the Bara Musso Label</i></small></div>
+  </div>
+</div></section>
+
+<section id="engagements" class="band" style="background:light-dark(#fbefe2,#26170f)"><div class="wrap">
+  <h2>Nos engagements</h2>
+  <div class="grid" id="engGrid"></div>
+</div></section>
+
+<section id="metiers" class="band sun"><div class="wrap">
+  <h2>Un groupe, plusieurs métiers</h2>
+  <p>Partie de l'assaisonnement, la marque s'est imposée comme un groupe multisectoriel.</p>
+  <div class="grid" id="metierGrid"></div>
+</div></section>
+
+<section id="produits" class="band"><div class="wrap">
+  <h2>Nos produits</h2>
+  <p class="lead">Plus d'une soixantaine de références. Filtrez, cherchez et ajoutez à votre liste de commande.</p>
+  <div class="tools">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <input class="search" id="q" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
+  </div>
+  <div class="grid" id="prodGrid"></div>
+  <p class="note">Gamme reconstituée d'après le site et la presse ; photos, grammages et prix à compléter avec le catalogue officiel.</p>
+</div></section>
+
+<section id="jeu" class="band game"><div class="wrap two">
+  <div>
+    <h2>Le quiz des saveurs</h2>
+    <p>Petit jeu pour les gourmands : connaissez-vous les épices et plats d'Afrique de l'Ouest ? Faites un score parfait et partagez-le !</p>
+    <p style="font-weight:800">Meilleur score : <span id="best">0</span>/<span class="qn"></span></p>
+  </div>
+  <div class="gbox" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section id="recettes" class="band"><div class="wrap">
+  <h2>Recettes de nos mamans</h2>
+  <p class="lead">Des classiques de la cuisine malienne, relevés avec les produits Bara Musso.</p>
+  <div class="recipes" id="recGrid"></div>
+</div></section>
+
+<section id="actus" class="band" style="background:light-dark(#fbefe2,#26170f)"><div class="wrap">
+  <h2>Actualités</h2>
+  <p class="lead">Le meilleur de notre page Facebook, suivie par plus de 68 000 personnes.</p>
+  <div class="news" id="newsGrid"></div>
+  <p style="margin-top:20px"><a class="btn b-red" href="https://www.facebook.com/BaraMusso/">Suivre Bara Musso sur Facebook</a></p>
+</div></section>
+
+<section id="trouver" class="band"><div class="wrap">
+  <h2>Où nous trouver</h2>
+  <p class="lead">23 boutiques et 342 points de vente au Mali, et une présence dans une dizaine de pays.</p>
+  <div class="map">
+    <div><div class="pays" id="pays"></div></div>
+    <div class="info" id="paysInfo"></div>
+  </div>
+</div></section>
+
+<section id="contact" class="band red"><div class="wrap two">
+  <div>
+    <h2>Devenez revendeur ou écrivez-nous</h2>
+    <p>Commerçante au marché, boutique, grossiste ou importateur : rejoignez le réseau Bara Musso. Notre équipe commerciale vous répond.</p>
+    <p><strong>Siège :</strong> Bamako, Mali</p>
+  </div>
+  <form id="form" novalidate>
+    <div class="row2">
+      <label>Nom complet<input id="fNom" required autocomplete="name"></label>
+      <label>Téléphone / WhatsApp<input id="fTel" required type="tel" autocomplete="tel"></label>
+    </div>
+    <div class="row2">
+      <label>Pays<select id="fPays"></select></label>
+      <label>Objet<select id="fObj"><option>Devenir revendeur</option><option>Commande en gros</option><option>Question sur un produit</option><option>Partenariat / presse</option></select></label>
+    </div>
+    <label>Message<textarea id="fMsg" rows="4"></textarea></label>
+    <button class="btn b-sun" type="submit">Envoyer ma demande</button>
+    <div id="fOut" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><strong style="font:800 22px 'Baloo 2',sans-serif">Bara Musso</strong><br>Société Aminata Konaté (S.A.K) · Bamako, Mali<br>Marque enregistrée à l'OAPI depuis 2009</div>
+  <div><strong>Suivez-nous</strong><br><a href="https://www.facebook.com/BaraMusso/">Facebook</a> · <a href="https://www.youtube.com/channel/UCJUz90HANajkhUliVsvO1_A">YouTube</a> · <a href="https://ml.linkedin.com/company/bara-musso-officiel">LinkedIn</a></div>
+  <div class="note" style="color:#c9b2a5">Maquette de proposition — contenus à valider par la marque.</div>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Ma liste de commande">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Ma liste de commande</h3><button class="qty" id="closeCart" aria-label="Fermer">×</button></div>
+  <ul id="cartList"></ul>
+  <p class="note">Envoyez cette liste à votre point de vente ou à notre service commercial.</p>
+  <button class="btn b-red" id="copyCart">Copier ma liste</button>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)};
+
+/* chiffres */
+const stats=[[62,'','produits transformés'],[23,'','boutiques Bara Musso'],[342,'','points de vente au Mali'],[10,'','usines dans 6 pays'],[70,' %','de matières premières locales'],[68,' k','abonnés Facebook']];
+$('#stats').innerHTML=stats.map(([n,u,l])=>`<div class="stat"><strong data-n="${n}" data-u="${u}">0</strong><span>${l}</span></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,u=el.dataset.u;let i=0;const step=()=>{i+=Math.ceil(n/40);el.textContent=Math.min(i,n)+u;if(i<n)requestAnimationFrame(step)};step();io.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
+
+/* histoire */
+const tl=[['Avant 2008','Une dizaine d’années de vente de condiments au marché de Lafiabougou, à Bamako.'],['2008','Création de l’entreprise avec un seul produit : les arômes « Chèba ».'],['2009','Enregistrement de la marque Bara Musso auprès de l’OAPI.'],['2012 · 2014','Prix d’engagement puis prix d’encouragement du ministère de l’Industrie et du Commerce.'],['2018','Près de 1 000 personnes employées, contre 600 en 2013.'],['2019','Plus de 45 produits sur le marché ; lancement de l’atiéké Bara Musso.'],['2020','Meilleur prix du PADEV, parmi 70 entrepreneurs africains du secteur culinaire.'],['2021','Nomination au Grand Prix des OAPI Brand Awards, à Douala.'],['2026','62 produits, 10 usines dans six pays, et un cap sur l’Afrique centrale.']];
+$('#timeline').innerHTML=tl.map(([y,t])=>`<li><time>${y}</time><br>${t}</li>`).join('');
+
+const eng=[['70 %','Matières premières locales','Arachide, maïs, oignon, ail, légumes et épices achetés aux producteurs d’Afrique.'],['Naturel','Pas de chimie','Des bouillons faits de produits locaux, notre différence face aux cubes industriels.'],['Contrôlé','Qualité en laboratoire','Analyses physico-chimiques et microbiologiques pour des produits sains.'],['Halal','Poulet halal','Les bouillons au poulet sont préparés avec du poulet halal.'],['Femmes','Au cœur du marché','La marque valorise les femmes du commerce des condiments.']];
+$('#engGrid').innerHTML=eng.map(([b,t,d])=>`<div class="eng"><b>${b}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* metiers */
+const ico={agro:'<circle cx="26" cy="30" r="18" fill="#b8261c"/><path d="M14 22h24" stroke="#f4b400" stroke-width="4"/><path d="M26 6q8 4 4 12" stroke="#2f7d3a" stroke-width="4" fill="none"/>',savon:'<rect x="8" y="18" width="36" height="22" rx="8" fill="#2f7d3a"/><circle cx="18" cy="12" r="5" fill="#8fd3ff"/><circle cx="32" cy="9" r="4" fill="#8fd3ff"/>',transport:'<rect x="4" y="16" width="28" height="18" rx="3" fill="#b8261c"/><path d="M32 22h10l6 6v6H32z" fill="#f4b400"/><circle cx="14" cy="38" r="5" fill="#2a1410"/><circle cx="40" cy="38" r="5" fill="#2a1410"/>',assur:'<path d="M26 4l18 7v12c0 12-8 20-18 25C16 43 8 35 8 23V11z" fill="#2f7d3a"/><path d="M18 25l6 6 11-12" stroke="#fff" stroke-width="4" fill="none"/>',btp:'<rect x="8" y="22" width="36" height="24" fill="#b8261c"/><path d="M4 24L26 8l22 16" stroke="#f4b400" stroke-width="5" fill="none"/><rect x="22" y="32" width="8" height="14" fill="#2a1410"/>'};
+const metiers=[['agro','Agroalimentaire','Bouillons culinaires, épices et arômes issus des produits agricoles locaux.'],['savon','Savonnerie & hygiène','Savons et produits d’entretien pour toute la famille.'],['transport','Transport','Logistique et acheminement des produits dans toutes les régions.'],['assur','Assurance','Une activité qui élargit le groupe au-delà de la cuisine.'],['btp','Construction','Le groupe investit aussi dans le bâtiment.']];
+$('#metierGrid').innerHTML=metiers.map(([k,t,d])=>`<div class="metier"><svg viewBox="0 0 52 52" aria-hidden="true">${ico[k]}</svg><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('');
+
+/* produits */
+const cats=['Tous','Assaisonnement','Épices & piments','Sauces & pâtes','Épicerie','Hygiène'];
+const prods=[
+ {id:1,n:'Arôme Chèba',c:'Assaisonnement',d:'Le tout premier produit de la marque, lancé en 2008.',col:'#b8261c'},
+ {id:2,n:'Nafama',c:'Assaisonnement',d:'Condiment de quinze épices locales (clou de girofle, soumbala, ail…) à saupoudrer, conçu avec l’ONG Gret.',col:'#2f7d3a'},
+ {id:3,n:'Poudre de poulet',c:'Assaisonnement',d:'Bouillon en poudre au poulet halal pour riz, soupes et ragoûts.',col:'#d9762b'},
+ {id:4,n:'Poudre de gombo',c:'Assaisonnement',d:'Le gombo séché et moulu, prêt pour la sauce gombo.',col:'#5f8f2f'},
+ {id:5,n:'Bara Musso Curry',c:'Épices & piments',d:'Mélange curry pour viandes, poissons et riz.',col:'#e0a000'},
+ {id:6,n:'Soumbala',c:'Épices & piments',d:'Le néré fermenté, condiment phare de la cuisine mandingue.',col:'#6b3a1e'},
+ {id:7,n:'Poivre Bara Musso',c:'Épices & piments',d:'Poivre moulu pour grillades et sauces.',col:'#3b2a22'},
+ {id:8,n:'Dagani',c:'Épices & piments',d:'Un classique de la gamme bio Bara Musso.',col:'#a0522d'},
+ {id:9,n:'Piment simple',c:'Épices & piments',d:'Le piment en poudre, riche en vitamines.',col:'#e2483c'},
+ {id:10,n:'Piment tomate aromatisé',c:'Épices & piments',d:'Piment et tomate pour donner plus de saveur aux plats.',col:'#c7362a'},
+ {id:11,n:'Sauce piment',c:'Sauces & pâtes',d:'Le piment prêt à servir, à table ou en cuisine.',col:'#9e1f15'},
+ {id:12,n:'Sauce tomate',c:'Sauces & pâtes',d:'Base de tomate pour sauces et riz au gras.',col:'#d8402f'},
+ {id:13,n:'Pâte d’arachide',c:'Sauces & pâtes',d:'Arachide achetée aux paysans et transformée, pour le tiga dèguè.',col:'#b7743a'},
+ {id:14,n:'Feuilles de patate douce séchées',c:'Épicerie',d:'Pour la sauce feuille, sans produit chimique ajouté.',meta:'Boîte de 200 g · 1 000 F CFA',col:'#3f7d2f'},
+ {id:15,n:'Atiéké',c:'Épicerie',d:'Manioc de Sikasso ou d’Abidjan, épluché, séché et broyé dans notre unité.',col:'#cdb27a'},
+ {id:16,n:'Jus d’orange',c:'Épicerie',d:'Jus 100 % naturel.',col:'#f08c00'},
+ {id:17,n:'Lait, sucre, miel, vinaigre',c:'Épicerie',d:'Les produits de première nécessité sous la marque Bara Musso.',col:'#4a6fd1'},
+ {id:18,n:'Eau de Javel',c:'Hygiène',d:'Pour désinfecter la cuisine et la maison.',col:'#3a9fb0'},
+ {id:19,n:'Savon',c:'Hygiène',d:'Savon pour le linge et la toilette.',col:'#2f7d3a'}];
+let cat=store.get('bm-cat','Tous');
+const pack=c=>`<svg viewBox="0 0 86 110" aria-hidden="true"><rect x="4" y="4" width="78" height="102" rx="10" fill="#fff6ec"/><rect x="4" y="4" width="78" height="34" rx="10" fill="${c}"/><rect x="4" y="28" width="78" height="10" fill="${c}"/><circle cx="43" cy="66" r="18" fill="${c}" opacity=".85"/><circle cx="43" cy="66" r="9" fill="#f4b400"/><rect x="18" y="92" width="50" height="6" rx="3" fill="#2f7d3a"/><text x="43" y="26" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#fff">Bara Musso</text></svg>`;
+function drawChips(){$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}
+function drawProds(){const q=$('#q').value.trim().toLowerCase();const list=prods.filter(p=>(cat==='Tous'||p.c===cat)&&(p.n+' '+p.d).toLowerCase().includes(q));
+ $('#prodGrid').innerHTML=list.length?list.map(p=>`<article class="prod"><div class="pic" style="background:${p.col}22">${pack(p.col)}</div><div class="body"><span class="cat">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p>${p.meta?`<span class="meta2 nowrap">${p.meta}</span>`:''}<button class="btn b-red" data-add="${p.id}">Ajouter à ma liste</button></div></article>`).join(''):`<div class="empty">Aucun produit ne correspond à « ${esc(q)} ». Essayez « bouillon » ou « savon ».</div>`}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;store.set('bm-cat',cat);drawChips();drawProds()});
+$('#q').addEventListener('input',drawProds);
+
+/* panier */
+let cart=store.get('bm-cart',{});
+function drawCart(){const ids=Object.keys(cart);$('#count').textContent=ids.reduce((s,k)=>s+cart[k],0);
+ $('#cartList').innerHTML=ids.length?ids.map(k=>{const p=prods.find(x=>x.id==k);return p?`<li><span>${p.n}</span><button class="qty" data-m="${k}" aria-label="Retirer un">−</button><b>${cart[k]}</b><button class="qty" data-p="${k}" aria-label="Ajouter un">+</button></li>`:''}).join(''):'<li><span class="note">Votre liste est vide. Ajoutez des produits depuis le catalogue.</span></li>';store.set('bm-cart',cart)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;drawCart();toast('Ajouté à votre liste')}
+ const p=e.target.closest('[data-p]');if(p){cart[p.dataset.p]++;drawCart()}
+ const m=e.target.closest('[data-m]');if(m){const k=m.dataset.m;if(--cart[k]<=0)delete cart[k];drawCart()}});
+const openC=o=>{$('#drawer').classList.toggle('open',o);$('#veil').classList.toggle('open',o)};
+$('#openCart').onclick=()=>openC(true);$('#closeCart').onclick=()=>openC(false);$('#veil').onclick=()=>openC(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openC(false)});
+$('#copyCart').onclick=async()=>{const t='Ma commande Bara Musso :\n'+Object.keys(cart).map(k=>`- ${prods.find(x=>x.id==k).n} x${cart[k]}`).join('\n');try{await navigator.clipboard.writeText(t);toast('Liste copiée')}catch(e){toast('Copie impossible ici')}};
+
+/* quiz */
+const Q=[['Que signifie « Bara Musso » ?',['La femme travailleuse','La grande marmite','Le marché du soir'],0],['Qui a proposé le nom de la marque ?',['Un client du marché','La mère du fondateur','Une agence de publicité'],1],['Le soumbala est fabriqué à partir des graines de…',['Néré','Baobab','Karité'],0],['Sur quel marché de Bamako le fondateur a-t-il débuté ?',['Lafiabougou','Dibida','Médine'],0],['Le « tiga dèguè » est une sauce à base de…',['Gombo','Arachide','Tomate seule'],1],['Combien d’épices locales composent le Nafama ?',['5','10','15'],2],['Le premier produit lancé par Bara Musso s’appelle…',['Chèba','Nafama','Dagani'],0]];
+$('.qn').textContent=Q.length;let qi=0,score=0,best=store.get('bm-best',0);$('#best').textContent=best;
+function drawQ(){const box=$('#quiz');if(qi>=Q.length){if(score>best){best=score;store.set('bm-best',best);$('#best').textContent=best}
+  box.innerHTML=`<h3>Score : ${score}/${Q.length}</h3><p>${score===Q.length?'Parfait ! Vous êtes une vraie cheffe.':score>=4?'Très bien, votre marmite est entre de bonnes mains.':'Encore un effort : nos recettes vont vous aider !'}</p><button class="btn b-sun" id="again">Rejouer</button>`;$('#again').onclick=()=>{qi=0;score=0;drawQ()};return}
+ const [q,o]=Q[qi];box.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p style="margin-top:14px;font-weight:700">Question ${qi+1}/${Q.length}</p><h3>${q}</h3><div class="opts">${o.map((t,i)=>`<button class="opt" data-o="${i}">${t}</button>`).join('')}</div>`}
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const ok=+b.dataset.o===Q[qi][2];
+ document.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i===Q[qi][2])x.classList.add('ok')});if(!ok)b.classList.add('ko');else score++;setTimeout(()=>{qi++;drawQ()},900)});
+
+/* recettes */
+const R=[['Riz au gras (zamè)','45 min',['Faire revenir oignons et viande dans l’huile.','Ajouter tomate concentrée et un bouillon Bara Musso.','Verser l’eau, porter à ébullition puis ajouter le riz lavé.','Cuire à couvert à feu doux jusqu’à absorption.']],['Sauce arachide (tiga dèguè)','1 h 15',['Faire dorer la viande avec oignons et ail.','Délayer la pâte d’arachide dans l’eau chaude et l’ajouter.','Assaisonner avec soumbala et bouillon, laisser mijoter.','Servir avec du riz blanc ou du tô.']],['Sauce feuilles au poisson','50 min',['Laver et hacher finement les feuilles.','Faire revenir poisson fumé, oignon et piment.','Ajouter les feuilles, l’arôme Chèba et un peu d’eau.','Mijoter jusqu’à ce que la sauce épaississe.']]];
+$('#recGrid').innerHTML=R.map(([t,d,s])=>`<article class="rec"><h3>${t}</h3><span class="time">⏱ ${d}</span><details><summary>Voir les étapes</summary><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('');
+
+/* actus */
+const N=[['mai 2026','Bara Musso à l’OAPI','Le PDG Boureima Doumbia a été reçu par le directeur général de l’OAPI, Denis Bohoussou, pour faire le point sur les titres de propriété industrielle de la marque.'],['Côte d’Ivoire','Parole de terrain à Gagnoa','Maman Koné Chata, revendeuse incontournable du marché de Gagnoa, donne son avis sur la qualité et l’évolution des produits Bara Musso.'],['Marché','N° 1 des épices scannées','Bara Musso est la marque d’épices la plus scannée par les consommateurs au Sénégal et au Burkina Faso.'],['2020','Meilleur prix du PADEV','Parmi 70 entrepreneurs africains du secteur culinaire, Bara Musso repart avec le meilleur prix du Prix africain pour le développement.'],['Nouveauté','Nafama, quinze épices en un','Fruit d’un partenariat avec l’ONG Gret, ce condiment réunit quinze épices locales à saupoudrer sur les plats.'],['juillet 2019','L’atiéké rejoint la gamme','La SAK lance son atiéké, transformé dans son unité de production à partir de manioc de Sikasso ou d’Abidjan.']];
+let liked=store.get('bm-like',{});
+const drawNews=()=>{$('#newsGrid').innerHTML=N.map(([m,t,x],i)=>`<article class="post"><div class="meta"><span class="av">BM</span><span><b style="color:var(--ink)">Bara Musso l'Officiel</b><br>${m}</span></div><h3>${t}</h3><p>${x}</p><div class="likes"><button class="${liked[i]?'on':''}" data-l="${i}">${liked[i]?'J’aime ✓':'J’aime'}</button></div></article>`).join('')};
+$('#newsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;liked[b.dataset.l]=!liked[b.dataset.l];store.set('bm-like',liked);drawNews()});
+
+/* pays */
+const P=[['Mali','Siège et unité de production à Sébénikoro, Bamako · 23 boutiques et 342 points de vente dans toutes les régions.',''],['Côte d’Ivoire','Bara Musso Côte d’Ivoire · Anyama, Carrefour Policier, Abidjan. Ouvert 24 h/24.','+225 07 58 24 15 22'],['Gambie','Bara Musso Gambia · bouillons et épices en poudre, 100 % naturels et africains.','+220 790 5214'],['Sénégal','Marque d’épices la plus scannée du pays.',''],['Burkina Faso','Marque d’épices la plus scannée du pays.',''],['Guinée','Produits exportés à Conakry.',''],['Togo','Produits distribués au Togo.',''],['Mauritanie','Produits distribués en Mauritanie.',''],['Congo-Brazzaville','Produits exportés au Congo.',''],['France','Diffusion par les commerçants de la diaspora.',''],['États-Unis','Diffusion par les commerçants de la diaspora.',''],['Arabie saoudite','Diffusion par les commerçants maliens.',''],['Cameroun','Prochaine étape : l’Afrique centrale.','']];
+let pi=0;const drawP=()=>{$('#pays').innerHTML=P.map((p,i)=>`<button class="chip ${i===pi?'on':''}" data-pi="${i}">${p[0]}</button>`).join('');const [n,d,t]=P[pi];$('#paysInfo').innerHTML=`<h3>${n}</h3><p>${d}</p>${t?`<p>Téléphone : <a class="nowrap" href="tel:${t.replace(/\s/g,'')}">${t}</a></p>`:'<p class="note">Coordonnées locales à compléter.</p>'}`};
+$('#pays').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(b){pi=+b.dataset.pi;drawP()}});
+
+/* formulaire */
+$('#fPays').innerHTML=P.map(p=>`<option>${p[0]}</option>`).join('');
+const draft=store.get('bm-form',{});['fNom','fTel','fMsg'].forEach(k=>{if(draft[k])$('#'+k).value=draft[k];$('#'+k).addEventListener('input',()=>{draft[k]=$('#'+k).value;store.set('bm-form',draft)})});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fNom').value.trim(),t=$('#fTel').value.trim();
+ if(!n||!t){$('#fOut').innerHTML='<div class="ok-msg">Merci d’indiquer votre nom et votre téléphone.</div>';return}
+ $('#fOut').innerHTML=`<div class="ok-msg">Merci ${esc(n)} ! Votre demande « ${esc($('#fObj').value)} » est prête. (Démonstration : l’envoi sera branché sur la messagerie de la marque.)</div>`;store.set('bm-form',{})});
+
+/* nav active */
+const secs=[...document.querySelectorAll('section[id]')];const links=[...document.querySelectorAll('#links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));on&&on.scrollIntoView({block:'nearest',inline:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>so.observe(s));
+
+drawChips();drawProds();drawCart();drawQ();drawNews();drawP();
+}
+</script>
+</body>
+</html>
